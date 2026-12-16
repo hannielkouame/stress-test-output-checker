@@ -1,0 +1,16 @@
+family,error,caught,L1,L2,L3
+input,pd_as_percent,100.0,0.0,66.0,100.0
+input,missing_value,100.0,100.0,100.0,0.0
+input,duplicate_row,100.0,100.0,100.0,6.0
+input,ead_fat_finger,100.0,0.0,100.0,0.0
+input,dropped_input_row,100.0,0.0,100.0,0.0
+input,macro_typo,100.0,0.0,100.0,100.0
+input,scenario_mixup,100.0,0.0,100.0,0.0
+engine,forgot_quarterly,100.0,100.0,0.0,0.0
+engine,small_calc_error,100.0,100.0,0.0,0.0
+engine,stale_quarter,100.0,100.0,0.0,4.0
+engine,sign_flip,100.0,100.0,100.0,100.0
+handoff,total_mismatch,100.0,100.0,100.0,0.0
+handoff,wrong_denominator,100.0,100.0,70.0,0.0
+handoff,dropped_output_row,100.0,100.0,100.0,2.0
+handoff,commentary_wrong_number,100.0,0.0,100.0,0.0
