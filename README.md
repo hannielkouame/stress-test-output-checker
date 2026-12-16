@@ -35,13 +35,34 @@ What the results show:
 
 ![Detection by layer](results/detection_by_layer.png)
 
+## Layer 2 in SQL (`sql/checks.sql`)
+
+In a bank, stress-test results live in a database, so the rules and reconciliations are also written
+as **15 SQL queries** that run on a SQLite copy of the five tables (portfolio, scenarios, ledger,
+losses, capital). Each query returns the rows that break a rule, so an empty result means the check passes:
+exposure tied to the ledger with a `LEFT JOIN`, missing scenario × quarter × portfolio rows found with a
+`CROSS JOIN`, loss and RWA totals reconciled to the capital table, scenario severity checked with `CASE` pivots.
+
+This is a second, independent implementation of Layer 2, and `python evaluate_sql.py` compares the two on the
+same planted errors (50 trials each):
+
+| | pandas rules | SQL rules |
+|---|---|---|
+| Error types caught (out of 15) | 9 | **10** |
+| Agreement | caught the same errors in 14 of 15 types | |
+| False alarms on 50 clean runs | 0 | 0 |
+
+The extra catch is a **stale CET1 denominator**: the SQL version also recomputes `cet1 / rwa` on every row of
+the capital table, a rule the pandas version only covered indirectly through the commentary check.
+
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python run.py         # demo: clean run, then 2 planted errors and what gets flagged
 python evaluate.py    # full planted-error test, writes results/
-pytest tests          # 17 automated tests
+python evaluate_sql.py  # SQL vs pandas rules
+pytest tests          # 35 automated tests
 export ANTHROPIC_API_KEY=...   # optional: enables the LLM layer in run.py
 ```
 

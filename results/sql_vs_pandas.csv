@@ -1,0 +1,16 @@
+family,error,pandas_L2,SQL_L2
+input,pd_as_percent,64.0,64.0
+input,missing_value,100.0,100.0
+input,duplicate_row,100.0,100.0
+input,ead_fat_finger,100.0,100.0
+input,dropped_input_row,100.0,100.0
+input,macro_typo,100.0,100.0
+input,scenario_mixup,100.0,100.0
+engine,forgot_quarterly,0.0,0.0
+engine,small_calc_error,0.0,0.0
+engine,stale_quarter,0.0,0.0
+engine,sign_flip,100.0,100.0
+handoff,total_mismatch,100.0,100.0
+handoff,wrong_denominator,0.0,100.0
+handoff,dropped_output_row,100.0,100.0
+handoff,commentary_wrong_number,0.0,0.0

@@ -39,6 +39,17 @@ def main():
     if len(findings) > 12:
         print(f"  ... {len(findings) - 12} more")
 
+    # Layer 2 again, written in SQL (sql/checks.sql), on an error rules CAN see: an exposure with an extra zero
+    from sql_checks import run_sql_checks
+    fat = portfolio.copy()
+    fat.loc[fat.index[fat["portfolio_id"] == "COMM-ONT"][0], "ead"] *= 10
+    f_losses, f_capital, _ = run_engine(fat, scenarios)
+    sql = run_sql_checks(fat, scenarios, ledger, f_losses, f_capital)
+    print(f"\n=== SQL rules on a third run (COMM-ONT exposure typed with an extra zero) ===")
+    print(f"Failing queries: {len(sql)}")
+    for f in sql:
+        print(f"  {f.check}: {f.detail}")
+
     if os.environ.get("ANTHROPIC_API_KEY"):
         from llm_review import review
         print("\n=== Layer 4: LLM review of the exceptions ===")
