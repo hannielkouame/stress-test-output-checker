@@ -1,5 +1,7 @@
 # Stress-Test Output Checker
 
+[![tests](https://github.com/hannielkouame/stress-test-output-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/hannielkouame/stress-test-output-checker/actions/workflows/tests.yml)
+
 An automated, layered checker for credit stress-test outputs (expected losses, CET1 ratios, and the written commentary), with a test that **proves it works** by planting known errors and measuring how many it catches.
 
 **The problem:** a tool auto-calculates losses and capital ratios, and analysts check the outputs by hand. That's slow, and people miss subtle errors.
@@ -39,6 +41,7 @@ What the results show:
 pip install -r requirements.txt
 python run.py         # demo: clean run, then 2 planted errors and what gets flagged
 python evaluate.py    # full planted-error test, writes results/
+pytest tests          # 17 automated tests
 export ANTHROPIC_API_KEY=...   # optional: enables the LLM layer in run.py
 ```
 

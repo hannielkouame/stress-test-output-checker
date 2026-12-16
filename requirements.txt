@@ -1,4 +1,5 @@
 pandas
 numpy
 matplotlib
+pytest
 anthropic  # optional: only for the LLM review layer
